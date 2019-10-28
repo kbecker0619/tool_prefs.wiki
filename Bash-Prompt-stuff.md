@@ -9,8 +9,8 @@ $ shopt | grep comp
 PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;31m\]`__git_ps1`\[\033[00m\]\n\t\$ '
 PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] \[\e[36m\]`__git_ps1`\[\e[0m\]\n\$ '
 ```
-(Above is full prompt; to see relevant addition, compare to preferred prompt below)
-(2nd is git-bash' style: cyan. 1st is red)
+(Above is full prompt; to see relevant addition, compare to preferred prompt below) <br>
+(2nd is git-bash' style: cyan. 1st is red) <br>
 color codes: https://misc.flogisoft.com/bash/tip_colors_and_formatting
 
 ### Any bash
