@@ -22,3 +22,9 @@ else
 	PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\n\t\$ '
 fi
 ```
+
+#### Delete to trash
+from [opensource.com](https://opensource.com/article/19/7/bash-aliases)
+```
+alias del='mv --force -t ~/.local/share/Trash '
+```
