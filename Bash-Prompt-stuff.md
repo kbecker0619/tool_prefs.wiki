@@ -28,3 +28,8 @@ from [opensource.com](https://opensource.com/article/19/7/bash-aliases)
 ```
 alias del='mv --force -t ~/.local/share/Trash '
 ```
+
+#### Show SSH signature
+``` sh
+$ ssh-keygen -lf ~/.ssh/id_rsa.pub -E md5
+```
