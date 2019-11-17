@@ -9,4 +9,5 @@
 
 ## Create map file w/ cross-reference
 * `-Wl,-Map="${ProjName}.map",--cref`
+* from [here](https://gcc.gcc.gnu.narkive.com/dnfrOhaw/is-there-a-way-to-generate-a-cross-reference-listing-for-a-c-c-program-using-gcc)
 
