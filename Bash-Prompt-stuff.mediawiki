@@ -1,11 +1,13 @@
-### Git-bash
-#### suppress ".exe" for tab-completion
-```
+# Git-bash
+
+## suppress ".exe" for tab-completion
+``` sh
 $ shopt -s completion_strip_exe
 $ shopt | grep comp
 ```
-#### Add GIT branch
-```
+
+## Add GIT branch
+``` sh
 PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;31m\]`__git_ps1`\[\033[00m\]\n\t\$ '
 PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] \[\e[36m\]`__git_ps1`\[\e[0m\]\n\$ '
 ```
@@ -13,9 +15,9 @@ PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[0
 (2nd is git-bash' style: cyan. 1st is red) <br>
 color codes: https://misc.flogisoft.com/bash/tip_colors_and_formatting
 
-### Any bash
-#### Preferred prompt
-```
+# Any bash
+## Preferred prompt
+```sh
 if [ "$color_prompt" = yes ]; then
 	PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\n\t\$ '
 else
@@ -23,13 +25,18 @@ else
 fi
 ```
 
-#### Delete to trash
+## Delete to trash
 from [opensource.com](https://opensource.com/article/19/7/bash-aliases)
-```
+``` sh
 alias del='mv --force -t ~/.local/share/Trash '
 ```
 
-#### Show SSH signature
+## Show SSH signature
 ``` sh
 $ ssh-keygen -lf ~/.ssh/id_rsa.pub -E md5
+```
+
+## test SSH key w/ github
+``` sh
+$ ssh git@github.com
 ```
