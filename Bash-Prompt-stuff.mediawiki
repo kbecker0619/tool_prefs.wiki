@@ -35,6 +35,10 @@ alias del='mv --force -t ~/.local/share/Trash '
 ``` sh
 $ ssh-keygen -lf ~/.ssh/id_rsa.pub -E md5
 ```
+VisualArt signature
+``` sh
+$ ssh-keygen -lvf ~/.ssh/id_rsa.pub -E md5
+```
 
 ## test SSH key w/ github
 ``` sh
