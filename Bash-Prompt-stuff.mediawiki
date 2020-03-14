@@ -30,6 +30,11 @@ fi
 #### ssh color prompt
 If you find the "case "$TERM$" in" line in your .bashrc, adding "xterm) color_prompt=yes;;" will also enable color. 
 
+#### How to get MinGW's version of crc32 to work in Git-Bash
+- [x] symlink, or copy, C:\MinGW\msys\1.0\lib\perl5\vendor_perl\5.8\Archive to C:\Program Files\Git\usr\lib\perl5\vendor_perl
+- [x] if symlink, you need to open your git-bash window as administrator
+
+
 
 ## Delete to trash
 from [opensource.com](https://opensource.com/article/19/7/bash-aliases)
