@@ -32,11 +32,34 @@ Procedure:
             1. within git-bash, `/usr` is its own mapping, but at the top is very similar to `/mingw64` (`/mingw64` has a `doc` folder not present in `/usr`)
     1. open git-bash to `build`
     1. execute `../configure --enable-shared --with-msw`
-        1. NOTE: out of the box, this will fail. here's what i did to fix:
-        1. problem: <br>
+        - NOTE: out of the box, this will fail. here's what i did to fix:
+        - problem: <br>
         ```
         checking if make is GNU make... yes
         configure: error: unknown system type x86_64-pc-mingw64.
         ```
-        1. Fix:
-        
+        - log file did not have anything more instructive.
+        - Found 1 instance of "unknown system type" in the build folder: `bakefile.m4`, line 462.
+        - Fix attempts:
+            1. line 428 of bakefile.m4, from
+                ```
+                *-*-cygwin* | *-*-mingw32* )
+                ```
+                to
+                ```
+                *-*-cygwin* | *-*-mingw32* | *-*-mingw64* )
+                ```
+            2. change line 428 to: `*-*-cygwin* | *-*-mingw* )` _(remove `32`)_
+            3. change line 428 to: `*-*-cygwin* | *-*-mingw32* | x86_64-pc-mingw64 )`
+            4. add new section:
+                ```
+                *-*-mingw64* )
+                    PIC_FLAG=""
+                    SHARED_LD_CC="\$(CC) -shared -o"
+                    SHARED_LD_CXX="\$(CXX) -shared -o"
+                    WINDOWS_IMPLIB=1
+                ;;
+                ```
+        - obvious there's more to it than just this one location. next approach: lie to the bake system
+            - search for assignment to `BAKEFILE_HOST`
+            
