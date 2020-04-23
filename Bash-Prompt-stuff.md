@@ -6,7 +6,7 @@ $ shopt -s completion_strip_exe
 $ shopt | grep comp
 ```
 
-## Add GIT branch
+## Add GIT branch to command prompt
 ``` sh
 PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;31m\]`__git_ps1`\[\033[00m\]\n\t\$ '
 PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] \[\e[36m\]`__git_ps1`\[\e[0m\]\n\$ '
@@ -14,6 +14,19 @@ PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[0
 (Above is full prompt; to see relevant addition, compare to preferred prompt below) <br>
 (2nd is git-bash' style: cyan. 1st is red) <br>
 color codes: https://misc.flogisoft.com/bash/tip_colors_and_formatting
+
+## "Fix" missing /usr/local
+On my installations, the $PATH env-var includes `/usr/local/bin` as the 3rd term; however, `/usr/local` does not exist.
+
+Some (GCC) applications use `/usr/local` as the target for `make install` (e.g., wxWidgets).
+
+Provided that MinGW is also installed, you can "fix" this by making sure Git-Bash has admin privileges, and then executing
+``` sh
+$ ln -s /c/MinGW/msys/1.0/local /usr/local
+```
+_(this assumes that MinGW is installed to C:\MinGW, and MSys is installed as a child of that)_
+_(Also note you may need to create `C:\MinGW\msys\1.0\local`, if it's not already created)_
+
 
 # Any bash
 ## Preferred prompt
