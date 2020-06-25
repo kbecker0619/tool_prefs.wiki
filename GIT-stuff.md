@@ -20,6 +20,9 @@ $ git config --system alias.hash "rev-parse --short HEAD"
 #### What is the root folder of the current project
 ```sh
 $ git rev-parse --show-toplevel
-
+```
+Given this config, a quick return to project root can be:
+```sh
 $ git config --system alias.home "rev-parse --show-toplevel"
+$ cd $(git home)
 ```
