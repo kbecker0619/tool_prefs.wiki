@@ -16,3 +16,10 @@ $ git config --system alias.brname "rev-parse --abbrev-ref HEAD"
 ```sh
 $ git config --system alias.hash "rev-parse --short HEAD"
 ```
+
+#### What is the root folder of the current project
+```sh
+$ git rev-parse --show-toplevel
+
+$ git config --system alias.home "rev-parse --show-toplevel"
+```
