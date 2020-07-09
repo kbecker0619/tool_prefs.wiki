@@ -12,9 +12,17 @@ development <- origin/development
 ```sh
 $ git config --system alias.brname "rev-parse --abbrev-ref HEAD"
 ```
-#### What is the current hash
+#### What is the current workspace hash
 ```sh
 $ git config --system alias.hash "rev-parse --short HEAD"
+```
+
+#### What is the current file hash
+```sh
+$ git config --system alias.fhash '!f() { git ls-files -s --abbrev $1; }; f'
+$ git fhash README.md
+100644 86a3a5c 0        README.md
+#^node  ^hash^
 ```
 
 #### What is the root folder of the current project
