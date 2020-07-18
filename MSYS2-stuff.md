@@ -28,3 +28,15 @@ One easy way to do the 2nd part is this:
 ``` sh
 curl -s https://raw.githubusercontent.com/imachug/win-sudo/master/install.sh | sh
 ```
+
+### Installing GTK3
+from https://www.gtk.org/docs/installations/windows/
+
+```sh
+$ pacman -S mingw-w64-x86_64-gtk3
+$ pacman -S mingw-w64-x86_64-glade
+# optional, bindings for Python3
+$ pacman -S mingw-w64-x86_64-python3-gobject
+# optional build tools, probably not necessary for GIT SDK
+$ pacman -S mingw-w64-x86_64-toolchain base-devel
+```
