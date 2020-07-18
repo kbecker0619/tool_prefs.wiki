@@ -1,7 +1,10 @@
 As of Jul 2020, I've only done MSYS2 as part of the Git SDK.
 
 ### Updating MSYS2 / Git SDK
-https://groups.google.com/forum/#!topic/git-for-windows/WCqq1okvPN8
+
+either of the following options:
+* run `update-via-pacman.bat`
+* note from https://groups.google.com/forum/#!topic/git-for-windows/WCqq1okvPN8
 (emphasis mine)
 > There are now two ways to keep this up to date: `pacman -Syyu` or
 `git pull`. Both have their pros and cons, and both have nasty edge cases:
@@ -21,7 +24,7 @@ One easy way to do the 2nd part is this:
 2. `cd /`
 3. `start ` _(this opens a command window)_
 4. close SDK prompt
-5. from the command prompt, `set MSYSTEM=MINGW64 & usr\bin\bash.exe -lc “pacman -Syyu”`
+5. from the command prompt, `set MSYSTEM=MINGW64 & usr\bin\bash.exe -lc “pacman -Syyu” & usr\bin\bash.exe -lc “pacman -Syyu”`
 
 
 ### Installing SUDO
