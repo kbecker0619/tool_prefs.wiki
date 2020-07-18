@@ -21,7 +21,7 @@ One easy way to do the 2nd part is this:
 2. `cd /`
 3. `start ` _(this opens a command window)_
 4. close SDK prompt
-5. `usr\bin\bash.exe -lc “pacman -Syyu”`
+5. from the command prompt, `set MSYSTEM=MINGW64 & usr\bin\bash.exe -lc “pacman -Syyu”`
 
 
 ### Installing SUDO
