@@ -40,6 +40,12 @@ fi
 
 ### git-bash tips
 
+#### SUDO
+``` sh
+curl -s https://raw.githubusercontent.com/imachug/win-sudo/master/install.sh | sh
+```
+
+
 #### ssh color prompt
 If you find the "case "$TERM$" in" line in your .bashrc, adding "xterm) color_prompt=yes;;" will also enable color. 
 
